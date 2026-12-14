@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>PallaviLinks</title>
+  <style>
+    body { font-family: Arial; display: flex; justify-content: center; margin-top: 80px; background: #f4f6f8; }
+    .box { background: white; padding: 30px; border-radius: 10px; width: 420px; box-shadow: 0 2px 8px rgba(0,0,0,.1); }
+    input { width: 100%; padding: 10px; margin-bottom: 10px; box-sizing: border-box; }
+    button { padding: 10px 16px; background: #4f46e5; color: white; border: none; border-radius: 5px; cursor: pointer; }
+  </style>
+</head>
+<body>
+  <div class="box">
+    <h2>PallaviLinks</h2>
+    <form method="POST">
+      {% csrf_token %}
+      <input type="url" name="original_url" placeholder="Paste your long URL here" required>
+      <button type="submit">Shorten</button>
+    </form>
+
+    {% if short_link %}
+      <p>Your short link:</p>
+      <input type="text" id="short" value="{{ short_link }}" readonly>
+      <button onclick="copyLink()">Copy</button>
+    {% endif %}
+    <p><a href="{% url 'dashboard' %}">View all links</a></p>
+  </div>
+
+  <script>
+    function copyLink() {
+      const input = document.getElementById("short");
+      navigator.clipboard.writeText(input.value);
+      alert("Copied!");
+    }
+  </script>
+</body>
+</html>

@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>PallaviLinks- Dashboard</title>
+  <style>
+    body { font-family: Arial; margin: 40px; }
+    table { border-collapse: collapse; width: 100%; }
+    th, td { border: 1px solid #ddd; padding: 10px; text-align: left; }
+    th { background: #4f46e5; color: white; }
+  </style>
+</head>
+<body>
+  <h2>PallaviLinks-All Links</h2>
+  <a href="{% url 'home' %}">+ New link</a><br><br>
+  <table>
+    <tr><th>Short code</th><th>Original URL</th><th>Clicks</th><th>Created</th></tr>
+    {% for link in links %}
+    <tr>
+      <td><a href="{% url 'redirect' link.short_code %}" target="_blank">{{ link.short_code }}</a></td>
+      <td>{{ link.original_url|truncatechars:60 }}</td>
+      <td>{{ link.clicks }}</td>
+      <td>{{ link.created_at|date:"d M Y" }}</td>
+    </tr>
+    {% empty %}
+    <tr><td colspan="4">No links yet.</td></tr>
+    {% endfor %}
+  </table>
+</body>
+</html>
